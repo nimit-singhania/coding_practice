@@ -9,6 +9,10 @@ std::string getDomain(std::string url) {
 	if (url.find(HTTP_PREFIX) != std::string::npos) {
 		pos = url.find_first_of(HTTP_PREFIX) + HTTP_PREFIX.size();
 	}
+	std::string HTTPS_PREFIX = "https://";
+	if (url.find(HTTPS_PREFIX) != std::string::npos) {
+		pos = url.find_first_of(HTTPS_PREFIX) + HTTPS_PREFIX.size();
+	}
 
 	int end_pos = url.find_first_of("/", pos);
 	if (end_pos == std::string::npos) {
@@ -25,6 +29,10 @@ std::string getPath(std::string url) {
 	std::string HTTP_PREFIX = "http://";
 	if (url.find(HTTP_PREFIX) != std::string::npos) {
 		pos = url.find_first_of(HTTP_PREFIX) + HTTP_PREFIX.size();
+	}
+	std::string HTTPS_PREFIX = "https://";
+	if (url.find(HTTPS_PREFIX) != std::string::npos) {
+		pos = url.find_first_of(HTTPS_PREFIX) + HTTPS_PREFIX.size();
 	}
 
 	pos = url.find_first_of("/", pos);
